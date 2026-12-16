@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -137,8 +137,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;width:100%">
     <span class="brand">Patryk<b>Ptak</b>.pl</span>
     <span class="langsw">
-      <a id="btn-pl" class="on" onclick="setLang('pl')">PL</a>
-      <a id="btn-en" onclick="setLang('en')">EN</a>
+      <a id="btn-pl" onclick="setLang('pl')">PL</a>
+      <a id="btn-en" class="on" onclick="setLang('en')">EN</a>
     </span>
   </div>
 </div>
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   <aside class="side">
     <div class="card">
       <h1>Patryk Ptak</h1>
-      <div class="role">Senior Cyber Security Consultant · Independent Vulnerability Researcher · CVE Contributor</div>
+      <div class="role">Principal Security Researcher @ HSBC · Independent Vulnerability Researcher · CVE Contributor</div>
       <div class="loc" id="loc">Warszawa, Polska · Praca zdalna</div>
       <div class="bio" id="bio"></div>
       <div class="contact">
@@ -166,6 +166,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
       <div class="sec-h" id="exp-h">Doświadczenie</div>
       <div class="exp">
+        <div class="co">HSBC</div>
+        <div class="ro">Principal Security Researcher</div>
+        <div class="dt">12.2026 - <span class="t-present">obecnie</span></div>
+      </div>
+      <div class="exp">
         <div class="co">Independent</div>
         <div class="ro">Cyber Security Researcher</div>
         <div class="dt">01.2014 - <span class="t-present">obecnie</span></div>
@@ -173,7 +178,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       <div class="exp">
         <div class="co">Kroll</div>
         <div class="ro">Senior Cyber Security Consultant</div>
-        <div class="dt">06.2023 - <span class="t-present">obecnie</span></div>
+        <div class="dt">06.2023 - 11.2026</div>
       </div>
       <div class="exp">
         <div class="co">Euvic</div>
@@ -231,6 +236,28 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 <script>
 
 const posts = [
+  {
+    date: '2026-10-26',
+    slug: 'veracrypt-motw-trust-laundering-2026',
+    tags: ['Research', 'Windows', 'Mitigation Bypass'],
+    title: {
+      pl: 'Pralnia zaufania - VeraCrypt, Mark of the Web i luka architektoniczna Windows',
+      en: 'Trust laundering - VeraCrypt, Mark of the Web and an architectural gap in Windows'
+    },
+    lead: {
+      pl: 'Pliki z pobranego z Internetu kontenera VeraCrypt tracą po zamontowaniu kontekst pochodzenia, przez co SmartScreen nie ostrzega przed ich uruchomieniem.',
+      en: 'Files inside a VeraCrypt container downloaded from the Internet lose their origin context once mounted, so SmartScreen does not warn before they run.'
+    },
+    body: {
+      pl: '<p>Pobrany kontener otrzymuje strumień <code>Zone.Identifier</code> (<code>ZoneId=3</code>), ale pliki na zamontowanym woluminie NTFS go nie dziedziczą. W moich testach ten sam niepodpisany plik wykonywalny był blokowany przez SmartScreen po bezpośrednim pobraniu, a uruchomiony z kontenera działał bez żadnego ostrzeżenia.</p><p>Windows potrafi powiązać zawartość natywnie zamontowanego ISO ze znacznikiem obrazu, ale nie znajduje pliku-kontenera stojącego za woluminem VeraCrypt. Mounir Idrassi, autor VeraCrypt, odtworzył wyniki i zaobserwował analogiczne zachowanie w BestCrypt.</p><p>Według jego oceny jest to ogólne ograniczenie produktów kontenerowych dla Windows.</p><p>To już druga moja współpraca z Mounirem Idrassim. Opisanej luki logicznej nie da się załatać po stronie VeraCrypt, więc nadal może stanowić zagrożenie.</p><p><strong>Zalecenie:</strong> pobrane kontenery traktuj jak każde niezaufane źródło i otwieraj w odizolowanej maszynie wirtualnej.</p>',
+      en: '<p>The downloaded container receives a <code>Zone.Identifier</code> stream (<code>ZoneId=3</code>), but files on the mounted NTFS volume do not inherit it. In my tests, the same unsigned executable was blocked by SmartScreen when downloaded directly, yet ran without any warning from inside the container.</p><p>Windows can link the contents of a natively mounted ISO to the mark on the image, but it does not find the container file backing a VeraCrypt volume. Mounir Idrassi, the author of VeraCrypt, reproduced the results and observed the same behaviour in BestCrypt.</p><p>In his assessment this is a general limitation of Windows file container products.</p><p>This is my second collaboration with Mounir Idrassi. The logic flaw described here cannot be patched on the VeraCrypt side, so it may still pose a threat.</p><p><strong>Recommendation:</strong> treat downloaded containers like any other untrusted source and open them in an isolated virtual machine.</p>'
+    },
+    links: [
+      ['Sekurak.pl writeup', 'https://sekurak.pl/pralnia-zaufania-veracrypt-mark-of-the-web-i-luka-architektoniczna-windows/'],
+      ['YouTube PoC', 'https://youtu.be/bomjQW89hGY'],
+      ['Mark of the Web guidance', 'https://textslashplain.com/2022/12/02/mark-of-the-web-additional-guidance/'],
+    ]
+  },
   {
     date: '2026-08-03',
     slug: 'gajim-kde-plasma-rce-2026',
@@ -454,7 +481,17 @@ const i18n = {
   }
 };
 
-let lang = 'pl';
+// saved choice first, then the browser's main language; English for everyone else
+function detectLang() {
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'pl' || saved === 'en') return saved;
+  } catch (e) {}
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  return nav.toLowerCase().startsWith('pl') ? 'pl' : 'en';
+}
+
+let lang = detectLang();
 
 function fmtDate(dateStr, l) {
   const [y, m, d] = dateStr.split('-').map(Number);
@@ -475,7 +512,11 @@ function renderPostList(posts, containerId) {
 
     const exploitedBadge = p.exploited ? '<span class="kev">KEV-Listed</span>' : '';
     const tagsHtml = p.tags.map(tg => `<span>${tg}</span>`).join('');
-    const linksHtml = p.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+    // Sekurak articles are in Polish: English view also gets a Google Translate link
+    const links = p.links.flatMap(l => (lang === 'en' && l[1].startsWith('https://sekurak.pl/'))
+      ? [l, [l[0] + ' (machine translation)', 'https://translate.google.com/translate?sl=pl&tl=en&u=' + encodeURIComponent(l[1])]]
+      : [l]);
+    const linksHtml = links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
 
     art.innerHTML = `
       <div class="meta">
@@ -516,6 +557,7 @@ function updateStatic() {
 
 function setLang(l) {
   lang = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
   updateStatic();
   renderPostList(posts, 'panel-research');
 }
