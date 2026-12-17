@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   <aside class="side">
     <div class="card">
       <h1>Patryk Ptak</h1>
-      <div class="role">Principal Security Researcher @ HSBC · Independent Vulnerability Researcher · CVE Contributor</div>
+      <div class="role">Principal Security Researcher @ HSBC · Independent Security Researcher · Exploit Developer</div>
       <div class="loc" id="loc">Warszawa, Polska · Praca zdalna</div>
       <div class="bio" id="bio"></div>
       <div class="contact">
@@ -172,8 +172,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       </div>
       <div class="exp">
         <div class="co">Independent</div>
-        <div class="ro">Cyber Security Researcher</div>
-        <div class="dt">01.2014 - <span class="t-present">obecnie</span></div>
+        <div class="ro">Independent Security Researcher</div>
+        <div class="dt">01.2017 - <span class="t-present">obecnie</span></div>
       </div>
       <div class="exp">
         <div class="co">Kroll</div>
@@ -193,6 +193,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <span>Memory Corruption</span><span>Web App Security</span><span>Static Analysis</span>
         <span>Embedded Security</span><span>Fuzzing</span><span>Crash Triage</span>
         <span>Root Cause Analysis</span><span>Patch Analysis</span><span>Coordinated Disclosure</span>
+        <span>Architectural Analysis</span><span>Vulnerability Chaining</span><span>URI Handler Abuse</span>
+        <span>OAuth & Redirect Flaws</span><span>Internal API Abuse</span>
       </div>
     </div>
   </aside>
@@ -229,8 +231,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 </div>
 
 <footer id="footer">
-  &copy; <span id="footer-year"></span> Patryk Ptak &middot; patrykptak.pl &middot;
-  <span id="footer-txt">Wszystkie publikacje dotyczą odpowiedzialnie ujawnionych podatności.</span>
+  &copy; <span id="footer-year"></span> Patryk Ptak &middot; patrykptak.pl
 </footer>
 
 <script>
@@ -457,7 +458,6 @@ const i18n = {
     tabSoon: 'Upcoming',
     readMore: 'Rozwiń',
     collapse: 'Zwiń',
-    footer: 'Wszystkie publikacje dotyczą odpowiedzialnie ujawnionych podatności.',
     months: ['','stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia']
   },
   en: {
@@ -476,7 +476,6 @@ const i18n = {
     tabSoon: 'Upcoming',
     readMore: 'Read more',
     collapse: 'Collapse',
-    footer: 'All publications concern responsibly disclosed vulnerabilities.',
     months: null
   }
 };
@@ -548,7 +547,6 @@ function updateStatic() {
   document.getElementById('contact-sep-txt').textContent = t.sep;
   document.getElementById('tab-research').childNodes[0].textContent = t.tabResearch + ' ';
   document.getElementById('tab-soon').childNodes[0].textContent = t.tabSoon + ' ';
-  document.getElementById('footer-txt').textContent = t.footer;
   document.querySelectorAll('.t-present').forEach(el => el.textContent = t.present);
   document.getElementById('btn-pl').className = lang === 'pl' ? 'on' : '';
   document.getElementById('btn-en').className = lang === 'en' ? 'on' : '';
